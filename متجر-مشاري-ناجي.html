@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر مشاري ناجي 3/7</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+            padding: 10px 20px;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .tab-button {
+            padding: 12px 25px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .table-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .table-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-title {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 600px;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 1em;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: right;
+            font-size: 0.95em;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:nth-child(even):hover {
+            background-color: #f0f0f0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-priority-high {
+            background-color: #c8e7e9;
+            color: #29332b;
+        }
+
+        .badge-priority-medium {
+            background-color: #9cb5d2;
+            color: #29332b;
+        }
+
+        .badge-priority-low {
+            background-color: #7d9e7b;
+            color: #29332b;
+        }
+
+        .badge-priority-p0 {
+            background-color: #d5deeb;
+            color: #383a3c;
+        }
+
+        .badge-priority-p1 {
+            background-color: #dacdbb;
+            color: #263741;
+        }
+
+        .badge-priority-p2 {
+            background-color: #6f7b8d;
+            color: #f4faff;
+        }
+
+        .badge-priority-p3 {
+            background-color: #ad9a7f;
+            color: #25271c;
+        }
+
+        .badge-status-not-started {
+            background-color: #a2dcff;
+            color: #2a4ab0;
+        }
+
+        .badge-status-in-progress {
+            background-color: #fff48e;
+            color: #9e5200;
+        }
+
+        .badge-status-blocked {
+            background-color: #ff917d;
+            color: #6d0303;
+        }
+
+        .badge-status-approved {
+            background-color: #ffc567;
+            color: #8d3300;
+        }
+
+        .badge-status-shipped {
+            background-color: #a2dcff;
+            color: #2a4ab0;
+        }
+
+        .badge-status-accepted {
+            background-color: #fcbdf8;
+            color: #952d33;
+        }
+
+        .badge-status-waiting {
+            background-color: #d9d9d9;
+            color: #434343;
+        }
+
+        .badge-category-print {
+            background-color: #c8dec9;
+            color: #4f5a37;
+        }
+
+        .badge-category-models {
+            background-color: #c8e7e9;
+            color: #334b46;
+        }
+
+        .badge-category-cars {
+            background-color: #e6e6e6;
+            color: #3d3d3d;
+        }
+
+        .badge-category-pc {
+            background-color: #9cb5d2;
+            color: #103942;
+        }
+
+        .badge-platform {
+            background-color: #92bbe0;
+            color: #131d38;
+        }
+
+        .price {
+            font-weight: 600;
+            color: #667eea;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .total-row {
+            background-color: #d7dadd !important;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            .tabs {
+                padding: 10px;
+            }
+
+            .tab-button {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .table-title {
+                font-size: 1.4em;
+            }
+
+            table {
+                font-size: 0.85em;
+                min-width: 500px;
+            }
+
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            header {
+                padding: 25px 15px;
+            }
+
+            header h1 {
+                font-size: 1.5em;
+            }
+
+            .tab-button {
+                padding: 8px 12px;
+                font-size: 0.85em;
+            }
+
+            table {
+                min-width: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏪 متجر مشاري ناجي 3/7</h1>
+            <p>متجر متخصص في الطباعة والمجسمات وملحقات الكمبيوتر</p>
+            <div class="status-badge">⚙️ المتجر قيد الإنشاء</div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('sales')">📊 المبيعات</button>
+            <button class="tab-button" onclick="showTab('print')">🖨️ الطباعة</button>
+            <button class="tab-button" onclick="showTab('cars')">🚗 مجسمات السيارة</button>
+            <button class="tab-button" onclick="showTab('pc')">💻 ملحقات PC</button>
+            <button class="tab-button" onclick="showTab('development')">🔧 التطويرات</button>
+        </div>
+
+        <div class="content">
+            <!-- المبيعات -->
+            <div id="sales" class="table-section active">
+                <h2 class="table-title">📊 المبيعات</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الأولوية</th>
+                                <th>الطلب</th>
+                                <th>الفئة</th>
+                                <th>الحالة</th>
+                                <th>السعر</th>
+                                <th>منصة المبيعات</th>
+                                <th>الكمية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge badge-priority-p0">مستوى الأولوية P0</span></td>
+                                <td>ثلاث كامري 1/64</td>
+                                <td><span class="badge badge-category-models">مجسمات السيارة</span></td>
+                                <td><span class="badge badge-status-in-progress">قيد التقدم</span></td>
+                                <td class="price">EGP 39.00</td>
+                                <td><span class="badge badge-platform">في المتجر</span></td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>طباعه تيشيرتين ومق خاصه</td>
+                                <td><span class="badge badge-category-print">الطباعة</span></td>
+                                <td><span class="badge badge-status-accepted">مقبول</span></td>
+                                <td class="price">EGP 90.00</td>
+                                <td><span class="badge badge-platform">في المتجر</span></td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>طباعة تيشيرت وكاب</td>
+                                <td><span class="badge badge-category-print">الطباعة</span></td>
+                                <td><span class="badge badge-status-shipped">تم الشحن</span></td>
+                                <td class="price">EGP 50.00</td>
+                                <td><span class="badge badge-platform">في المتجر</span></td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>طباعة تيشيرت ومق</td>
+                                <td><span class="badge badge-category-print">الطباعة</span></td>
+                                <td><span class="badge badge-status-accepted">مقبول</span></td>
+                                <td class="price">EGP 50.00</td>
+                                <td><span class="badge badge-platform">في المتجر</span></td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>طباعة تيشيرت وكاب</td>
+                                <td><span class="badge badge-category-print">الطباعة</span></td>
+                                <td><span class="badge badge-status-accepted">مقبول</span></td>
+                                <td class="price">EGP 50.00</td>
+                                <td><span class="badge badge-platform">في المتجر</span></td>
+                                <td>2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- الطباعة -->
+            <div id="print" class="table-section">
+                <h2 class="table-title">🖨️ الطباعة</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الطلب</th>
+                                <th>الحالة</th>
+                                <th>التكلفة</th>
+                                <th>الرقم</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>طباعة تيشيرتات</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 20.00</td>
+                                <td>3001</td>
+                            </tr>
+                            <tr>
+                                <td>طباعة مق</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 15.00</td>
+                                <td>3002</td>
+                            </tr>
+                            <tr>
+                                <td>طباعة كاب</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>3003</td>
+                            </tr>
+                            <tr>
+                                <td>طباعة ميداليات</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 5.00</td>
+                                <td>3004</td>
+                            </tr>
+                            <tr>
+                                <td>طباعة محفظة</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>3005</td>
+                            </tr>
+                            <tr>
+                                <td>طباعة دفاتر NOTE</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>3006</td>
+                            </tr>
+                            <tr>
+                                <td>طباعة اكواب</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 15.00</td>
+                                <td>3007</td>
+                            </tr>
+                            <tr>
+                                <td>طباعة هوديات</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 30.00</td>
+                                <td>3008</td>
+                            </tr>
+                            <tr>
+                                <td>طباعة توت باق</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>3009</td>
+                            </tr>
+                            <tr>
+                                <td>طباعة ملصقات</td>
+                                <td><span class="badge badge-status-approved">تمت الموافقة</span></td>
+                                <td class="price">EGP 5.00</td>
+                                <td>3010</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="2">الإجمالي</td>
+                                <td class="price">EGP 130.00</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- مجسمات السيارة -->
+            <div id="cars" class="table-section">
+                <h2 class="table-title">🚗 مجسمات السيارة</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الأولوية</th>
+                                <th>الطلب</th>
+                                <th>الألوان</th>
+                                <th>الفئة</th>
+                                <th>الحالة</th>
+                                <th>التكلفة</th>
+                                <th>الكمية</th>
+                                <th>الرقم</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge badge-priority-p0">مستوى الأولوية P0</span></td>
+                                <td>مجسم كامري 1/64</td>
+                                <td>ابيض</td>
+                                <td><span class="badge badge-category-cars">مجسمات سيارات</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>30</td>
+                                <td>2001</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p1">مستوى الأولوية P1</span></td>
+                                <td>مجسم كامري 1/64</td>
+                                <td>اسود</td>
+                                <td><span class="badge badge-category-cars">مجسمات سيارات</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>30</td>
+                                <td>2002</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p2">مستوى الأولوية P2</span></td>
+                                <td>مجسم لكززس 1/64</td>
+                                <td>اسود</td>
+                                <td><span class="badge badge-category-cars">مجسمات سيارات</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>30</td>
+                                <td>2003</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p3">مستوى الأولوية P3</span></td>
+                                <td>مجسم بورش 1/24</td>
+                                <td>احمر</td>
+                                <td><span class="badge badge-category-cars">مجسمات سيارات</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>30</td>
+                                <td>2004</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p1">مستوى الأولوية P1</span></td>
+                                <td>مجسم بهبهاني 1/64</td>
+                                <td>احمر</td>
+                                <td><span class="badge badge-category-cars">مجسمات سيارات</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>30</td>
+                                <td>2005</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p0">مستوى الأولوية P0</span></td>
+                                <td>مجسم يوكن 1/64</td>
+                                <td>اسود</td>
+                                <td><span class="badge badge-category-cars">مجسمات سيارات</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>30</td>
+                                <td>2006</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p1">مستوى الأولوية P1</span></td>
+                                <td>مجسم تاهو 1/64</td>
+                                <td>ابيض</td>
+                                <td><span class="badge badge-category-cars">مجسمات سيارات</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>30</td>
+                                <td>2007</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p2">مستوى الأولوية P2</span></td>
+                                <td>مجسم سلفرادو 1/64</td>
+                                <td>احمر</td>
+                                <td><span class="badge badge-category-cars">مجسمات سيارات</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 10.00</td>
+                                <td>30</td>
+                                <td>2008</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ملحقات PC -->
+            <div id="pc" class="table-section">
+                <h2 class="table-title">💻 ملحقات PC</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الأولوية</th>
+                                <th>الطلب</th>
+                                <th>الألوان</th>
+                                <th>الفئة</th>
+                                <th>الحالة</th>
+                                <th>التكلفة</th>
+                                <th>الكمية</th>
+                                <th>الرقم</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge badge-priority-p0">مستوى الأولوية P0</span></td>
+                                <td>استاند سماعه</td>
+                                <td>ابيض</td>
+                                <td><span class="badge badge-category-pc">ملحقات PC</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 7.00</td>
+                                <td>30</td>
+                                <td>1000</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p1">مستوى الأولوية P1</span></td>
+                                <td>استاند يد</td>
+                                <td>اسود</td>
+                                <td><span class="badge badge-category-pc">ملحقات PC</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 5.00</td>
+                                <td>15</td>
+                                <td>1001</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p2">مستوى الأولوية P2</span></td>
+                                <td>استاند المبتكر</td>
+                                <td>اسود</td>
+                                <td><span class="badge badge-category-pc">ملحقات PC</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 5.00</td>
+                                <td>30</td>
+                                <td>1002</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p3">مستوى الأولوية P3</span></td>
+                                <td>بكج شامل تنظيف PC</td>
+                                <td>احمر</td>
+                                <td><span class="badge badge-category-pc">ملحقات PC</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 15.00</td>
+                                <td>30</td>
+                                <td>1003</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p1">مستوى الأولوية P1</span></td>
+                                <td>منظم اسلاك</td>
+                                <td>احمر</td>
+                                <td><span class="badge badge-category-pc">ملحقات PC</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 3.00</td>
+                                <td>30</td>
+                                <td>1004</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p0">مستوى الأولوية P0</span></td>
+                                <td>حامل جوال</td>
+                                <td>اسود</td>
+                                <td><span class="badge badge-category-pc">ملحقات PC</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 5.00</td>
+                                <td>30</td>
+                                <td>1005</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-priority-p1">مستوى الأولوية P1</span></td>
+                                <td>حامل تابلت</td>
+                                <td>ابيض</td>
+                                <td><span class="badge badge-category-pc">ملحقات PC</span></td>
+                                <td><span class="badge badge-status-waiting">قيد الانتظار</span></td>
+                                <td class="price">EGP 7.00</td>
+                                <td>30</td>
+                                <td>1006</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- التطويرات -->
+            <div id="development" class="table-section">
+                <h2 class="table-title">🔧 التطويرات</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>مشتريات تطويرية</th>
+                                <th>الأولوية</th>
+                                <th>السعر</th>
+                                <th>الحالة</th>
+                                <th>ملاحظات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>طابعة 3D</td>
+                                <td><span class="badge badge-priority-high">مهم</span></td>
+                                <td class="price">EGP 3,000.00</td>
+                                <td><span class="badge badge-status-not-started">لم تبدأ</span></td>
+                                <td>لصناعة المنتجات من المنزل وتسهيلها</td>
+                            </tr>
+                            <tr>
+                                <td>ملحقات طابعة 3D</td>
+                                <td><span class="badge badge-priority-high">مهم</span></td>
+                                <td class="price">EGP 500.00</td>
+                                <td><span class="badge badge-status-not-started">لم تبدأ</span></td>
+                                <td>زياده إمكانية الطابعه</td>
+                            </tr>
+                            <tr>
+                                <td>طابعة حرارية</td>
+                                <td><span class="badge badge-priority-medium">متوسط</span></td>
+                                <td class="price">EGP 1,500.00</td>
+                                <td><span class="badge badge-status-not-started">لم تبدأ</span></td>
+                                <td>لأجل دخول السوق وبقوة</td>
+                            </tr>
+                            <tr>
+                                <td>ملصقات معدنية</td>
+                                <td><span class="badge badge-priority-low">كماليات</span></td>
+                                <td class="price">EGP 500.00</td>
+                                <td><span class="badge badge-status-in-progress">قيد التقدم</span></td>
+                                <td>فقط لأجل دخل جانبي</td>
+                            </tr>
+                            <tr>
+                                <td>الصناديق والتغليف</td>
+                                <td><span class="badge badge-priority-high">مهم</span></td>
+                                <td class="price">EGP 1,000.00</td>
+                                <td><span class="badge badge-status-in-progress">قيد التقدم</span></td>
+                                <td>مهم اهم شي جذب العملاء</td>
+                            </tr>
+                            <tr>
+                                <td>العاب جمالية</td>
+                                <td><span class="badge badge-priority-low">كماليات</span></td>
+                                <td class="price">EGP 1,500.00</td>
+                                <td><span class="badge badge-status-in-progress">قيد التقدم</span></td>
+                                <td>دخل جانبي</td>
+                            </tr>
+                            <tr>
+                                <td>مكتب العمل</td>
+                                <td><span class="badge badge-priority-medium">متوسط</span></td>
+                                <td class="price">EGP 1,000.00</td>
+                                <td><span class="badge badge-status-blocked">محظورة</span></td>
+                                <td>مدري</td>
+                            </tr>
+                            <tr>
+                                <td>زياده بالمجسمات</td>
+                                <td><span class="badge badge-priority-high">مهم</span></td>
+                                <td class="price">EGP 2,500.00</td>
+                                <td><span class="badge badge-status-in-progress">قيد التقدم</span></td>
+                                <td>هذا من أساسيات المشروع</td>
+                            </tr>
+                            <tr>
+                                <td>ماوس بادات بكميه كبيرة</td>
+                                <td></td>
+                                <td class="price">EGP 2,000.00</td>
+                                <td><span class="badge badge-status-not-started">لم تبدأ</span></td>
+                                <td>هو الدخل الحقيقي وبااختيار العميل</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 متجر مشاري ناجي 3/7 - جميع الحقوق محفوظة</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">المتجر قيد الإنشاء - قريباً بإذن الله</p>
+        </footer>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // إخفاء جميع الأقسام
+            const sections = document.querySelectorAll('.table-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // إزالة التفعيل من جميع الأزرار
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // إظهار القسم المحدد
+            document.getElementById(tabName).classList.add('active');
+
+            // تفعيل الزر المحدد
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
